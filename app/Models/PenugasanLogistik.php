@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class PenugasanLogistik extends Model
 {
     protected $fillable = [
+        'user_id',    
         'driver_id',
         'staff_gudang_id',
         'tanggal_tugas',

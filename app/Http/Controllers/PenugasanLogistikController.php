@@ -82,7 +82,11 @@ class PenugasanLogistikController extends Controller
             'status' => 'required|in:Proses,Selesai,Batal',
         ]);
 
-        $penugasan = PenugasanLogistik::create($validated);
+       $validated['user_id'] = Auth::id();
+
+$penugasan = PenugasanLogistik::create($validated);
+
+
         $penugasan->load(['driver', 'staffGudang', 'lokasiKebun', 'transportasi']);
 
         // Kirim notifikasi ke Driver dan Staff Gudang
